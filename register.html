@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - Wennk Platform</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .register-bg { background: linear-gradient(135deg, #1a1f36 0%, #2d3748 100%); }
+        .glass-card { background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.2); }
+        .gradient-text { background: linear-gradient(45deg, #3b82f6, #06b6d4); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .floating { animation: float 3s ease-in-out infinite; }
+        @keyframes float { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-10px); } }
+        .form-input { transition: all 0.3s ease; }
+        .form-input:focus { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(59, 130, 246, 0.2); }
+        .step-indicator { transition: all 0.3s ease; }
+        .step-active { background: #3b82f6; color: white; }
+        .step-completed { background: #10b981; color: white; }
+        .step-inactive { background: rgba(255, 255, 255, 0.1); color: #9ca3af; }
+        .progress-bar { transition: width 0.3s ease; }
+    </style>
+</head>
+<body class="register-bg min-h-screen flex items-center justify-center p-4">
+    <div class="container mx-auto">
+        <div class="max-w-4xl mx-auto">
+            <!-- Progress Indicator -->
+            <div class="mb-8">
+                <div class="flex items-center justify-center space-x-4">
+                    <div class="flex items-center">
+                        <div id="step-1" class="step-indicator step-active w-10 h-10 rounded-full flex items-center justify-center font-semibold">1</div>
+                        <div class="ml-3 text-white">
+                            <h3 class="font-semibold">Account Info</h3>
+                            <p class="text-sm text-gray-300">Basic details</p>
+                        </div>
+                    </div>
+                    <div class="w-16 h-1 bg-gray-600 rounded">
+                        <div id="progress-bar-1" class="progress-bar h-1 bg-blue-600 rounded" style="width: 100%"></div>
+                    </div>
+                    <div class="flex items-center">
+                        <div id="step-2" class="step-indicator step-inactive w-10 h-10 rounded-full flex items-center justify-center font-semibold">2</div>
+                        <div class="ml-3 text-gray-400">
+                            <h3 class="font-semibold">Profile Setup</h3>
+                            <p class="text-sm">Personalize</p>
+                        </div>
+                    </div>
+                    <div class="w-16 h-1 bg-gray-600 rounded">
+                        <div id="progress-bar-2" class="progress-bar h-1 bg-gray-600 rounded" style="width: 0%"></div>
+                    </div>
+                    <div class="flex items-center">
+                        <div id="step-3" class="step-indicator step-inactive w-10 h-10 rounded-full flex items-center justify-center font-semibold">3</div>
+                        <div class="ml-3 text-gray-400">
+                            <h3 class="font-semibold">Preferences</h3>
+                            <p class="text-sm">Customize</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Registration Form -->
+            <div class="glass-card rounded-2xl p-8">
+                <div class="text-center mb-8">
+                    <h1 class="text-3xl font-bold text-white mb-2">Create Your Account</h1>
+                    <p class="text-gray-300">Join the Wennk smart home community</p>
+                </div>
+
+                <!-- Step 1: Account Information -->
+                <div id="reg-step-1" class="reg-step">
+                    <form class="space-y-6">
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">First Name</label>
+                                <input type="text" id="firstName" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your first name" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Last Name</label>
+                                <input type="text" id="lastName" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your last name" required>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                            <input type="email" id="email" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Enter your email address" required>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Username</label>
+                            <input type="text" id="username" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Choose a unique username" required>
+                        </div>
+
+                        <div class="grid md:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Password</label>
+                                <input type="password" id="password" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Create a strong password" required>
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Confirm Password</label>
+                                <input type="password" id="confirmPassword" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Confirm your password" required>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center">
+                            <input type="checkbox" id="terms" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500" required>
+                            <label for="terms" class="ml-2 text-sm text-gray-300">
+                                I agree to the <a href="#" class="text-blue-400 hover:text-blue-300">Terms of Service</a> and <a href="#" class="text-blue-400 hover:text-blue-300">Privacy Policy</a>
+                            </label>
+                        </div>
+                    </form>
+
+                    <div class="mt-8 text-center">
+                        <button onclick="nextRegStep()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                            Continue to Profile Setup
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 2: Profile Setup -->
+                <div id="reg-step-2" class="reg-step hidden">
+                    <form class="space-y-6">
+                        <div class="text-center mb-6">
+                            <div class="w-32 h-32 bg-gray-700 rounded-full mx-auto mb-4 flex items-center justify-center cursor-pointer hover:bg-gray-600 transition-colors" onclick="changeAvatar()">
+                                <svg class="w-16 h-16 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                                </svg>
+                            </div>
+                            <p class="text-sm text-gray-400">Click to upload avatar</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Display Name</label>
+                            <input type="text" id="displayName" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="How you'd like to be displayed">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Bio</label>
+                            <textarea id="bio" rows="3" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="Tell us about yourself (optional)"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Location</label>
+                            <input type="text" id="location" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent" placeholder="City, Country (optional)">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Time Zone</label>
+                            <select id="timezone" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="">Select your timezone</option>
+                                <option value="UTC-12">UTC-12:00</option>
+                                <option value="UTC-11">UTC-11:00</option>
+                                <option value="UTC-10">UTC-10:00</option>
+                                <option value="UTC-9">UTC-9:00</option>
+                                <option value="UTC-8">UTC-8:00</option>
+                                <option value="UTC-7">UTC-7:00</option>
+                                <option value="UTC-6">UTC-6:00</option>
+                                <option value="UTC-5">UTC-5:00</option>
+                                <option value="UTC-4">UTC-4:00</option>
+                                <option value="UTC-3">UTC-3:00</option>
+                                <option value="UTC-2">UTC-2:00</option>
+                                <option value="UTC-1">UTC-1:00</option>
+                                <option value="UTC+0">UTC+0:00</option>
+                                <option value="UTC+1">UTC+1:00</option>
+                                <option value="UTC+2">UTC+2:00</option>
+                                <option value="UTC+3">UTC+3:00</option>
+                                <option value="UTC+4">UTC+4:00</option>
+                                <option value="UTC+5">UTC+5:00</option>
+                                <option value="UTC+6">UTC+6:00</option>
+                                <option value="UTC+7">UTC+7:00</option>
+                                <option value="UTC+8">UTC+8:00</option>
+                                <option value="UTC+9">UTC+9:00</option>
+                                <option value="UTC+10">UTC+10:00</option>
+                                <option value="UTC+11">UTC+11:00</option>
+                                <option value="UTC+12">UTC+12:00</option>
+                            </select>
+                        </div>
+                    </form>
+
+                    <div class="mt-8 flex justify-center space-x-4">
+                        <button onclick="prevRegStep()" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300">
+                            Back
+                        </button>
+                        <button onclick="nextRegStep()" class="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                            Continue to Preferences
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Step 3: Preferences -->
+                <div id="reg-step-3" class="reg-step hidden">
+                    <form class="space-y-6">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Default Role</label>
+                            <select id="role" class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                <option value="user">Regular User</option>
+                                <option value="premium">Premium User</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Privacy Settings</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-2 text-sm text-gray-300">Allow other users to send me friend requests</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-2 text-sm text-gray-300">Show my online status to friends</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-2 text-sm text-gray-300">Allow room invitations from users</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-2 text-sm text-gray-300">Receive email notifications for important updates</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Interface Preferences</label>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-2">Theme</label>
+                                    <select class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option value="auto">Auto (System)</option>
+                                        <option value="light">Light</option>
+                                        <option value="dark">Dark</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label class="block text-sm text-gray-400 mb-2">Language</label>
+                                    <select class="form-input w-full px-4 py-3 bg-white/10 border border-white/20 rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                        <option value="en">English</option>
+                                        <option value="ar">العربية</option>
+                                        <option value="es">Español</option>
+                                        <option value="fr">Français</option>
+                                        <option value="de">Deutsch</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Notification Preferences</label>
+                            <div class="space-y-3">
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-2 text-sm text-gray-300">Device status changes</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-2 text-sm text-gray-300">Room invitations</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-2 text-sm text-gray-300">Bot interactions</span>
+                                </label>
+                                <label class="flex items-center">
+                                    <input type="checkbox" class="rounded border-gray-300 text-blue-600 focus:ring-blue-500">
+                                    <span class="ml-2 text-sm text-gray-300">Security alerts</span>
+                                </label>
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="mt-8 flex justify-center space-x-4">
+                        <button onclick="prevRegStep()" class="bg-gray-600 hover:bg-gray-700 text-white px-6 py-3 rounded-lg font-semibold transition-all duration-300">
+                            Back
+                        </button>
+                        <button onclick="completeRegistration()" class="bg-green-600 hover:bg-green-700 text-white px-8 py-3 rounded-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                            Complete Registration
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentRegStep = 1;
+
+        function nextRegStep() {
+            if (currentRegStep < 3) {
+                // Hide current step
+                document.getElementById(`reg-step-${currentRegStep}`).classList.add('hidden');
+                
+                // Update progress
+                document.getElementById(`step-${currentRegStep}`).classList.remove('step-active');
+                document.getElementById(`step-${currentRegStep}`).classList.add('step-completed');
+                document.getElementById(`progress-bar-${currentRegStep}`).style.width = '100%';
+                
+                currentRegStep++;
+                
+                // Show next step
+                document.getElementById(`reg-step-${currentRegStep}`).classList.remove('hidden');
+                document.getElementById(`step-${currentRegStep}`).classList.add('step-active');
+                
+                // Animate form elements
+                anime({
+                    targets: `#reg-step-${currentRegStep} .form-input`,
+                    translateY: [20, 0],
+                    opacity: [0, 1],
+                    delay: anime.stagger(100),
+                    duration: 600,
+                    easing: 'easeOutQuad'
+                });
+            }
+        }
+
+        function prevRegStep() {
+            if (currentRegStep > 1) {
+                // Hide current step
+                document.getElementById(`reg-step-${currentRegStep}`).classList.add('hidden');
+                document.getElementById(`step-${currentRegStep}`).classList.remove('step-active');
+                
+                currentRegStep--;
+                
+                // Show previous step
+                document.getElementById(`reg-step-${currentRegStep}`).classList.remove('hidden');
+                document.getElementById(`step-${currentRegStep}`).classList.remove('step-completed');
+                document.getElementById(`step-${currentRegStep}`).classList.add('step-active');
+                document.getElementById(`progress-bar-${currentRegStep}`).style.width = '100%';
+                
+                // Animate form elements
+                anime({
+                    targets: `#reg-step-${currentRegStep} .form-input`,
+                    translateY: [20, 0],
+                    opacity: [0, 1],
+                    delay: anime.stagger(100),
+                    duration: 600,
+                    easing: 'easeOutQuad'
+                });
+            }
+        }
+
+        function changeAvatar() {
+            // Simulate avatar upload
+            const avatarContainer = event.currentTarget;
+            avatarContainer.innerHTML = '<div class="animate-spin rounded-full h-16 w-16 border-b-2 border-blue-400"></div>';
+            
+            setTimeout(() => {
+                avatarContainer.innerHTML = `
+                    <div class="w-16 h-16 bg-gradient-to-r from-blue-400 to-purple-500 rounded-full flex items-center justify-center text-white text-2xl font-bold">
+                        ${document.getElementById('firstName')?.value.charAt(0) || 'U'}
+                    </div>
+                `;
+                showNotification('Avatar updated successfully!', 'success');
+            }, 1500);
+        }
+
+        function completeRegistration() {
+            const submitBtn = event.target;
+            submitBtn.innerHTML = 'Creating Account...';
+            submitBtn.disabled = true;
+            
+            // Simulate registration process
+            setTimeout(() => {
+                showNotification('Registration completed successfully! Welcome to Wennk Platform.', 'success');
+                
+                setTimeout(() => {
+                    window.location.href = 'dashboard.html';
+                }, 2000);
+            }, 2000);
+        }
+
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.className = `fixed top-20 right-4 z-50 p-4 rounded-lg shadow-lg max-w-sm transform translate-x-full transition-transform duration-300`;
+            
+            const colors = {
+                success: 'bg-green-500 text-white',
+                error: 'bg-red-500 text-white',
+                warning: 'bg-yellow-500 text-white',
+                info: 'bg-blue-500 text-white'
+            };
+            
+            notification.className += ` ${colors[type] || colors.info}`;
+            notification.textContent = message;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(0)';
+            }, 100);
+            
+            setTimeout(() => {
+                notification.style.transform = 'translateX(100%)';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+        }
+
+        // Initialize animations
+        document.addEventListener('DOMContentLoaded', function() {
+            anime({
+                targets: '.form-input',
+                translateY: [20, 0],
+                opacity: [0, 1],
+                delay: anime.stagger(100),
+                duration: 600,
+                easing: 'easeOutQuad'
+            });
+        });
+    </script>
+</body>
+</html>
